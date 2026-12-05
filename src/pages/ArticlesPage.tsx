@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import LoaderAndError from "../LoaderAndError";
-
+import "../components/ArticlesPage.css";
 type Article = {
   slug: string;
   title: string;
@@ -64,37 +64,56 @@ function ArticlesPage() {
 
   return (
     <LoaderAndError loading={loading} error={error}>
-      <div>
-        {articles.map((article) => (
-          <div key={article.slug}>
-            <Link to={`/articles/${article.slug}`}>
-              <h2>{article.title}</h2>
-            </Link>
+      <main className="articles-container">
+        <div className="articles-heading">
+          <h1>Articles</h1>
+          <p>Discover stories, ideas and insights.</p>
+        </div>
 
-            <p>{article.description}</p>
-          </div>
-        ))}
+        <div className="articles-list">
+          {articles.map((article) => (
+            <article
+              className="article-card"
+              key={article.slug}
+            >
+              <Link
+                to={`/articles/${article.slug}`}
+                className="article-title-link"
+              >
+                <h2 className="article-title">
+                  {article.title}
+                </h2>
+              </Link>
 
-        <div className="flex justify-center gap-2.5">
+              <p className="article-description">
+                {article.description}
+              </p>
+            </article>
+          ))}
+        </div>
+
+        <div className="pagination">
           <button
+            className="pagination-button"
             disabled={page === 1}
             onClick={() => handlePageChange(page - 1)}
           >
             Назад
           </button>
 
-          <span>
+          <span className="pagination-info">
             Страница {page} из {totalPages}
           </span>
 
           <button
+            className="pagination-button"
             disabled={page >= totalPages}
             onClick={() => handlePageChange(page + 1)}
           >
             Вперед
           </button>
         </div>
-      </div>
+      </main>
     </LoaderAndError>
   );
 }

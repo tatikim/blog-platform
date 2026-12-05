@@ -20,7 +20,12 @@ function ArticlePage() {
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
+    console.log("ArticlePage mounted, slug:", slug);
+
     if (!slug) return;
+
+    setLoading(true);
+    setError(null);
 
     fetch(
       `https://realworld.habsida.net/api/articles/${slug}`,
@@ -33,6 +38,7 @@ function ArticlePage() {
         return response.json();
       })
       .then((data) => {
+        console.log("Article data:", data.article);
         setArticle(data.article);
       })
       .catch((err: Error) => {

@@ -1,22 +1,26 @@
-
+import Settings from "./pages/Settings";
 import "./App.css";
 import { Suspense, lazy } from "react";
 import {
-  Link,
   Outlet,
   RouterProvider,
   createBrowserRouter,
 } from "react-router-dom";
-
-const ArticlesPage = lazy(() => import("./pages/ArticlesPage.tsx"));
-const ArticlePage = lazy(() => import("./pages/ArticlePage.tsx"));
+import Header from "./pages/Header";
+import Profile from "./pages/Profile";
+const ArticlesPage = lazy(
+  () => import("./pages/ArticlesPage.tsx"),
+);
+const ArticlePage = lazy(
+  () => import("./pages/ArticlePage.tsx"),
+);
+const SignUp = lazy(() => import("./pages/SignUp.tsx"));
+const SignIn = lazy(() => import("./pages/SignIn.tsx"));
 
 function MainLayout() {
   return (
     <>
-      <nav className="flex justify-center gap-2.5">
-        <Link to="/articles">Articles</Link>
-      </nav>
+      <Header />
 
       <Suspense fallback={<div>Загрузка...</div>}>
         <Outlet />
@@ -41,6 +45,22 @@ const router = createBrowserRouter([
       {
         path: "articles/:slug",
         element: <ArticlePage />,
+      },
+      {
+        path: "sign-up",
+        element: <SignUp />,
+      },
+      {
+        path: "sign-in",
+        element: <SignIn />,
+      },
+      {
+        path: "settings",
+        element: <Settings />,
+      },
+      {
+        path: "profile",
+        element: <Profile />,
       },
     ],
   },
