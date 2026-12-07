@@ -1,6 +1,7 @@
 import { useForm } from "react-hook-form";
 import { registerUser } from "../services/authService";
 import { useNavigate } from "react-router-dom";
+import { useAuth } from "../services/useAuth";
 type SignUpFormData = {
   email: string;
   username: string;
@@ -11,7 +12,7 @@ type SignUpFormData = {
 
 function SignUpForm() {
   const navigate = useNavigate();
-
+  const { setUser } = useAuth();
   const {
     register,
     handleSubmit,

@@ -20,10 +20,8 @@ function ArticlePage() {
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
-    console.log("ArticlePage mounted, slug:", slug);
-
     if (!slug) return;
-
+    console.log("ArticlePage mounted, slug:", slug);
     setLoading(true);
     setError(null);
 
@@ -34,7 +32,6 @@ function ArticlePage() {
         if (!response.ok) {
           throw new Error("Ошибка загрузки статьи");
         }
-
         return response.json();
       })
       .then((data) => {

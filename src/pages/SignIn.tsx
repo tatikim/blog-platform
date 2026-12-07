@@ -22,10 +22,9 @@ function SignInForm() {
 
       localStorage.setItem("token", user.token);
       setUser(user);
-
-      navigate("/");
-    } catch {
-      console.log("Login failed");
+      navigate("/articles");
+    } catch (error) {
+       console.error("Login failed:", error);
     }
   }
 

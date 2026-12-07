@@ -1,4 +1,5 @@
 import { useAuth } from "../services/useAuth";
+import { Link } from "react-router-dom";
 
 function Profile() {
   const { user } = useAuth();
@@ -12,15 +13,25 @@ function Profile() {
       <h1>Profile</h1>
 
       {user.image && (
-        <img
-          src={user.image}
-          alt={user.username}
-          width={150}
-        />
+        <Link to="/settings">
+          <img
+            src={user.image}
+            alt={user.username}
+            width={150}
+            style={{
+              cursor: "pointer",
+              borderRadius: "50%",
+            }}
+          />
+        </Link>
       )}
 
-      <h2>{user.username}</h2>
-      <p>{user.email}</p>
+      <Link to="/settings">
+        <h2>{user.username}</h2>
+      </Link>
+      <Link to="/settings">
+        <h2>{user.email}</h2>
+      </Link>
     </div>
   );
 }

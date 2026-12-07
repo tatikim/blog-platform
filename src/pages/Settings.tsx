@@ -35,7 +35,10 @@ function Settings() {
       setUser(updatedUser);
       localStorage.setItem("token", updatedUser.token);
     } catch (error) {
-      console.error(error);
+      console.error("Update user error:", error);
+      alert(
+        "Не удалось обновить пользователя. Проверь Console.",
+      );
     }
   }
 
