@@ -1,4 +1,4 @@
-const API_URL = "https://realworld.habsida.net/api";
+export const API_URL = "https://realworld.habsida.net/api";
 type SignUpData = {
   email: string;
   username: string;

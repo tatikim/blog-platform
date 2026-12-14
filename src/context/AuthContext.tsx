@@ -1,28 +1,10 @@
-import {
-  createContext,
-  useState,
-  useEffect,
-  type ReactNode,
-} from "react";
+import { useState, useEffect, type ReactNode } from "react";
+
 import { getCurrentUser } from "../services/authService";
-
-type User = {
-  email: string;
-  username: string;
-  token: string;
-};
-
-type AuthContextType = {
-  user: User | null;
-  setUser: (user: User | null) => void;
-  isLoading: boolean;
-};
-
-export const AuthContext = createContext<AuthContextType>({
-  user: null,
-  setUser: () => {},
-  isLoading: true,
-});
+import {
+  AuthContext,
+  type User,
+} from "../services/auth-context";
 
 type AuthProviderProps = {
   children: ReactNode;
@@ -44,8 +26,8 @@ export function AuthProvider({
       }
 
       try {
-        const user = await getCurrentUser(token);
-        setUser(user);
+        const currentUser = await getCurrentUser(token);
+        setUser(currentUser);
       } catch {
         localStorage.removeItem("token");
         setUser(null);

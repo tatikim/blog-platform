@@ -1,4 +1,4 @@
-import { useForm } from "react-hook-form";
+import { useForm, useWatch } from "react-hook-form";
 import { registerUser } from "../services/authService";
 import { useNavigate } from "react-router-dom";
 import { useAuth } from "../services/useAuth";
@@ -18,11 +18,13 @@ function SignUpForm() {
   const {
     register,
     handleSubmit,
-    watch,
-    setError,
-    formState: { errors, isSubmitting },
+    control,
+    formState: { errors },
   } = useForm<SignUpFormData>();
-
+  const password = useWatch({
+    control,
+    name: "password",
+  });
   const onSubmit = async (data: SignUpFormData) => {
     try {
       const user = await registerUser(data);
@@ -117,7 +119,7 @@ function SignUpForm() {
           {...register("repeatPassword", {
             required: "Please repeat your password",
             validate: (value) =>
-              value === watch("password") ||
+              value === password ||
               "Passwords do not match",
           })}
         />

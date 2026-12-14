@@ -4,7 +4,10 @@ import ReactMarkdown from "react-markdown";
 import { useAuth } from "../services/useAuth";
 import { deleteArticle } from "../services/authService";
 import "../styles/ArticlePage.css";
-
+import {
+  favoriteArticle,
+  unfavoriteArticle,
+} from "../services/articleService";
 type Article = {
   slug: string;
   title: string;
@@ -13,6 +16,8 @@ type Article = {
   author: {
     username: string;
   };
+  favorited: boolean;
+  favoritesCount: number;
 };
 
 type ArticleResponse = {
@@ -78,7 +83,22 @@ function ArticlePage() {
       setDeleting(false);
     }
   };
+  const handleFavorite = async () => {
+    if (!user || !article) {
+      return;
+    }
 
+    try {
+      const response = article.favorited
+        ? await unfavoriteArticle(article.slug, user.token)
+        : await favoriteArticle(article.slug, user.token);
+
+      setArticle(response.article);
+    } catch (error) {
+      console.error("Error updating favorite:", error);
+      setError("Failed to update favorite");
+    }
+  };
   if (loading) {
     return <p>Loading...</p>;
   }
@@ -166,6 +186,15 @@ function ArticlePage() {
           </div>
         </div>
       )}
+      <button
+        className="btn btn-primary"
+        onClick={handleFavorite}
+        disabled={!user}
+      >
+        {article.favorited
+          ? `Unlike (${article.favoritesCount})`
+          : `Like (${article.favoritesCount})`}
+      </button>
     </div>
   );
 }
