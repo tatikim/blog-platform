@@ -1,3 +1,4 @@
+const API_URL = "https://realworld.habsida.net/api";
 type SignUpData = {
   email: string;
   username: string;
@@ -18,7 +19,7 @@ type UserResponse = {
 
 export async function registerUser(data: SignUpData) {
   const response = await fetch(
-    "https://api.realworld.show/api/users",
+    "https://realworld.habsida.net/api/users",
     {
       method: "POST",
       headers: {
@@ -45,7 +46,7 @@ export async function registerUser(data: SignUpData) {
 
 export async function loginUser(data: LoginData) {
   const response = await fetch(
-    "https://api.realworld.show/api/users/login",
+    "https://realworld.habsida.net/api/users/login",
     {
       method: "POST",
       headers: {
@@ -78,7 +79,7 @@ type CurrentUserResponse = {
 
 export async function getCurrentUser(token: string) {
   const response = await fetch(
-    "https://api.realworld.show/api/user",
+    "https://realworld.habsida.net/api/user",
     {
       method: "GET",
       headers: {
@@ -129,7 +130,7 @@ export async function updateUser(
   }
 
   const response = await fetch(
-    "https://api.realworld.show/api/user",
+    "https://realworld.habsida.net/api/user",
     {
       method: "PUT",
       headers: {
@@ -149,4 +150,116 @@ export async function updateUser(
   }
 
   return result.user;
+}
+
+type ArticleData = {
+  title: string;
+  description: string;
+  body: string;
+};
+
+type ArticleResponse = {
+  article: {
+    slug: string;
+    title: string;
+    description: string;
+    body: string;
+  };
+};
+
+export async function createArticle(
+  data: ArticleData,
+  token: string,
+) {
+  const response = await fetch(
+    "https://realworld.habsida.net/api/articles",
+    {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        Authorization: `Token ${token}`,
+      },
+      body: JSON.stringify({
+        article: {
+          title: data.title,
+          description: data.description,
+          body: data.body,
+        },
+      }),
+    },
+  );
+
+  const result: ArticleResponse = await response.json();
+
+  if (!response.ok) {
+    throw result;
+  }
+
+  return result.article;
+}
+
+export async function updateArticle(
+  slug: string,
+  data: ArticleData,
+  token: string,
+) {
+  const response = await fetch(`${API_URL}/articles/${slug}`, {
+    method: "PUT",
+    headers: {
+      "Content-Type": "application/json",
+      Authorization: `Token ${token}`,
+    },
+    body: JSON.stringify({
+      article: {
+        title: data.title,
+        description: data.description,
+        body: data.body,
+      },
+    }),
+  });
+
+  const responseText = await response.text();
+
+  let result: ArticleResponse | null = null;
+
+  if (responseText) {
+    try {
+      result = JSON.parse(responseText);
+    } catch {
+      result = null;
+    }
+  }
+
+  if (!response.ok) {
+    throw new Error(
+      `Update failed. Status: ${response.status}. Response: ${responseText}`,
+    );
+  }
+
+  return result?.article ?? {
+    slug,
+    title: data.title,
+    description: data.description,
+    body: data.body,
+  };
+}
+
+export async function deleteArticle(
+  slug: string,
+  token: string,
+) {
+  const response = await fetch(`${API_URL}/articles/${slug}`, {
+    method: "DELETE",
+    headers: {
+      Authorization: `Token ${token}`,
+    },
+  });
+
+  if (!response.ok) {
+    const responseText = await response.text();
+
+    throw new Error(
+      `Delete failed. Status: ${response.status}. Response: ${responseText}`,
+    );
+  }
 }

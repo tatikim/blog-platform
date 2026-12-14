@@ -95,9 +95,7 @@ textarea {
   font: inherit;
 }
 
-button {
-  cursor: pointer;
-}
+
 
 input,
 textarea {
@@ -124,18 +122,7 @@ textarea:focus {
   box-shadow: 0 0 0 3px var(--accent-bg);
 }
 
-button {
-  border: none;
-  border-radius: 8px;
-  transition:
-    background 0.2s ease,
-    transform 0.2s ease;
-}
 
-button:disabled {
-  opacity: 0.5;
-  cursor: not-allowed;
-}
 
 img {
   max-width: 100%;

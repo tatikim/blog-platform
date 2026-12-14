@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import LoaderAndError from "../LoaderAndError";
-import "../components/ArticlesPage.css";
+import "../styles/ArticlesPage.css";
 type Article = {
   slug: string;
   title: string;

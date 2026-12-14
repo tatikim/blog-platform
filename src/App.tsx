@@ -8,6 +8,10 @@ import {
 } from "react-router-dom";
 import Header from "./pages/Header";
 import Profile from "./pages/Profile";
+import PrivateRoute from "./components/PrivateRoute";
+const NewArticlePage = lazy(
+  () => import("./pages/new-article.tsx"),
+);
 const ArticlesPage = lazy(
   () => import("./pages/ArticlesPage.tsx"),
 );
@@ -16,6 +20,9 @@ const ArticlePage = lazy(
 );
 const SignUp = lazy(() => import("./pages/SignUp.tsx"));
 const SignIn = lazy(() => import("./pages/SignIn.tsx"));
+const EditArticle = lazy(
+  () => import("./pages/EditArticle"),
+);
 
 function MainLayout() {
   return (
@@ -61,6 +68,22 @@ const router = createBrowserRouter([
       {
         path: "profile",
         element: <Profile />,
+      },
+      {
+        path: "new-article",
+        element: (
+          <PrivateRoute>
+            <NewArticlePage />
+          </PrivateRoute>
+        ),
+      },
+      {
+        path: "articles/:slug/edit",
+        element: (
+          <PrivateRoute>
+            <EditArticle />
+          </PrivateRoute>
+        ),
       },
     ],
   },

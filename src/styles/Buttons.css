@@ -1,0 +1,126 @@
+
+button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Общие кнопки */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+
+  margin-top: 12px;
+  min-height: 40px;
+  padding: 10px 16px;
+
+  border: 1px solid transparent;
+  border-radius: 8px;
+
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.4;
+
+  cursor: pointer;
+  transition: all 0.2s ease;
+  text-decoration: none;
+}
+
+/* Основная кнопка */
+.btn-primary {
+  background-color: #B886FF;
+  color: #211B2D;
+  border-color: #B886FF;
+}
+
+.btn-primary:hover {
+  background-color: #A66EF0;
+  border-color: #A66EF0;
+  color: #ffffff;
+}
+
+/* Второстепенная кнопка */
+.btn-secondary {
+  background-color: #211B2D;
+  color: #C9A8FF;
+  border-color: #49385F;
+}
+
+.btn-secondary:hover {
+  background-color: #30283D;
+  color: #E0CCFF;
+  border-color: #9B6BE8;
+}
+
+/* Кнопка удаления */
+.btn-danger {
+  background-color: #8F5BD7;
+  color: #ffffff;
+  border-color: #8F5BD7;
+}
+
+.btn-danger:hover {
+  background-color: #7544B8;
+  color: #ffffff;
+  border-color: #7544B8;
+}
+
+/* Контурная кнопка */
+.btn-outline {
+  background-color: transparent;
+  border-color: #9B6BE8;
+  color: #C9A8FF;
+}
+
+.btn-outline:hover {
+  background-color: #211B2D;
+  border-color: #B886FF;
+  color: #E0CCFF;
+}
+
+/* Нажатие */
+.btn:active {
+  transform: scale(0.98);
+}
+
+/* Заблокированная кнопка */
+.btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* На всю ширину */
+.btn-full {
+  width: 100%;
+}
+
+/* Маленькая кнопка */
+.btn-sm {
+  min-height: 32px;
+  padding: 6px 12px;
+  font-size: 12px;
+}
+
+/* Большая кнопка */
+.btn-lg {
+  min-height: 48px;
+  padding: 12px 24px;
+  font-size: 16px;
+}
+
+/* Кнопки статьи */
+.btn-article {
+  min-width: auto;
+  min-height: 40px;
+  padding: 8px 14px;
+  font-size: 14px;
+}
+
+/* Фокус с клавиатуры */
+.btn:focus-visible {
+  outline: 3px solid rgba(184, 134, 255, 0.4);
+  outline-offset: 2px;
+}

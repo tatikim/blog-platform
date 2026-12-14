@@ -115,7 +115,12 @@ function Settings() {
           {errors.image && <p>{errors.image.message}</p>}
         </div>
 
-        <button type="submit">Update User</button>
+        <button
+          type="submit"
+          className="btn btn-primary btn-mt"
+        >
+          Update User
+        </button>
       </form>
     </div>
   );

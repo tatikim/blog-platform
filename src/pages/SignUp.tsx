@@ -2,6 +2,7 @@ import { useForm } from "react-hook-form";
 import { registerUser } from "../services/authService";
 import { useNavigate } from "react-router-dom";
 import { useAuth } from "../services/useAuth";
+import "../styles/SignUp.css";
 type SignUpFormData = {
   email: string;
   username: string;
@@ -13,6 +14,7 @@ type SignUpFormData = {
 function SignUpForm() {
   const navigate = useNavigate();
   const { setUser } = useAuth();
+
   const {
     register,
     handleSubmit,
@@ -27,6 +29,8 @@ function SignUpForm() {
 
       localStorage.setItem("token", user.token);
 
+      setUser(user);
+
       navigate("/");
     } catch {
       setError("root.serverError", {
@@ -36,12 +40,14 @@ function SignUpForm() {
       });
     }
   };
+
   return (
     <div>
       <h2>Sign Up Form</h2>
+
       <form
         onSubmit={handleSubmit(onSubmit)}
-        className="flex flex-col gap-2.5"
+        className="signup-form"
       >
         <input
           type="email"
@@ -54,6 +60,13 @@ function SignUpForm() {
             },
           })}
         />
+
+        {errors.email && (
+          <span className="signup-error">
+            {errors.email.message}
+          </span>
+        )}
+
         <input
           type="text"
           placeholder="Username"
@@ -71,10 +84,11 @@ function SignUpForm() {
         />
 
         {errors.username && (
-          <span style={{ color: "red" }}>
+          <span className="signup-error">
             {errors.username.message}
           </span>
         )}
+
         <input
           type="password"
           placeholder="Password"
@@ -90,11 +104,13 @@ function SignUpForm() {
             },
           })}
         />
+
         {errors.password && (
-          <span style={{ color: "red" }}>
+          <span className="signup-error">
             {errors.password.message}
           </span>
         )}
+
         <input
           type="password"
           placeholder="Repeat Password"
@@ -105,6 +121,13 @@ function SignUpForm() {
               "Passwords do not match",
           })}
         />
+
+        {errors.repeatPassword && (
+          <span className="signup-error">
+            {errors.repeatPassword.message}
+          </span>
+        )}
+
         <div>
           <label>
             <input
@@ -118,27 +141,23 @@ function SignUpForm() {
           </label>
 
           {errors.agreement && (
-            <span style={{ color: "red" }}>
+            <span className="signup-error">
               {errors.agreement.message}
             </span>
           )}
         </div>
-        {errors.repeatPassword && (
-          <span style={{ color: "red" }}>
-            {errors.repeatPassword.message}
-          </span>
-        )}
-        {errors.email && (
-          <span style={{ color: "red" }}>
-            {errors.email.message}
-          </span>
-        )}
+
         {errors.root?.serverError && (
-          <span style={{ color: "red" }}>
+          <span className="signup-error">
             {errors.root.serverError.message}
           </span>
         )}
-        <button type="submit" disabled={isSubmitting}>
+
+        <button
+          type="submit"
+          className="btn btn-primary btn-full"
+          disabled={isSubmitting}
+        >
           {isSubmitting ? "Signing Up..." : "Sign Up"}
         </button>
       </form>

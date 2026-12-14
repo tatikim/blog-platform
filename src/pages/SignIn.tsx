@@ -24,7 +24,7 @@ function SignInForm() {
       setUser(user);
       navigate("/articles");
     } catch (error) {
-       console.error("Login failed:", error);
+      console.error("Login failed:", error);
     }
   }
 
@@ -32,7 +32,6 @@ function SignInForm() {
     <form onSubmit={handleSubmit(onSubmit)}>
       <div>
         <label>Email:</label>
-        setUser(user);
         <input
           type="email"
           {...register("email", {
@@ -67,7 +66,12 @@ function SignInForm() {
         )}
       </div>
 
-      <button type="submit">Login</button>
+      <button
+        type="submit"
+        className="btn btn-primary btn-full"
+      >
+        Sign In
+      </button>
     </form>
   );
 }

@@ -1,6 +1,6 @@
 import { useAuth } from "../services/useAuth";
 import { Link } from "react-router-dom";
-import "../components/Header.css";
+import "../styles/Header.css";
 function Header() {
   const { user, setUser } = useAuth();
 
@@ -23,6 +23,12 @@ function Header() {
 
           {user ? (
             <div className="header-user">
+              <Link
+                to="/new-article"
+                className="header-link"
+              >
+                New Article
+              </Link>
               <Link
                 to="/profile"
                 className="header-username"
