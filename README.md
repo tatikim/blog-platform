@@ -1,16 +1,95 @@
-# React + Vite
+# Blog Platform — Блог-платформа
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Веб-приложение для создания, редактирования, публикации и просмотра статей. Пользователи могут регистрироваться, авторизовываться, управлять своими статьями и добавлять лайки к публикациям.
 
-Currently, two official plugins are available:
+## Ссылка на проект
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+**Демо:** [Открыть приложение](https://blog-platforme.vercel.app)
 
-## React Compiler
+**GitHub:** [Репозиторий проекта](https://github.com/tatikim/blog-platform.git)
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Используемые технологии
 
-## Expanding the ESLint configuration
+- React
+- TypeScript
+- Vite
+- React Router
+- React Hook Form
+- React Markdown
+- ESLint
+- RealWorld API
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## Функциональность
+
+- Регистрация новых пользователей
+- Авторизация и выход из аккаунта
+- Просмотр списка статей
+- Пагинация статей
+- Просмотр отдельной статьи
+- Создание новых статей
+- Редактирование собственных статей
+- Удаление собственных статей
+- Добавление и удаление лайков
+- Отображение содержимого статей в формате Markdown
+- Защита страниц, доступных только авторизованным пользователям
+
+## Установка и локальный запуск
+
+### Требования
+
+Для запуска проекта необходимы:
+
+- Node.js
+- npm
+- Git
+
+### 1. Клонирование репозитория
+
+```bash
+git clone https://github.com/tatikim/blog-platform.git
+```
+
+### 2. Переход в папку проекта
+
+```bash
+cd blog-platform
+```
+
+### 3. Установка зависимостей
+
+```bash
+npm install
+```
+
+### 4. Запуск проекта
+
+```bash
+npm run dev
+```
+
+После запуска открой в браузере адрес:
+
+```text
+http://localhost:5173/
+```
+
+## Доступные команды
+
+| Команда           | Описание                             |
+| ----------------- | ------------------------------------ |
+| `npm run dev`     | Запуск проекта в режиме разработки   |
+| `npm run build`   | Сборка проекта для production        |
+| `npm run lint`    | Проверка кода с помощью ESLint       |
+| `npm run preview` | Локальный просмотр production-сборки |
+
+## API
+
+Для получения и отправки данных используется RealWorld API:
+
+https://realworld.habsida.net/api
+
+## Деплой
+
+Проект опубликован на платформе Vercel.
+
+При отправке новых изменений в подключённый GitHub-репозиторий Vercel автоматически выполняет повторный деплой приложения.
