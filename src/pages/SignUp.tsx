@@ -19,7 +19,8 @@ function SignUpForm() {
     register,
     handleSubmit,
     control,
-    formState: { errors },
+    setError,
+    formState: { errors, isSubmitting },
   } = useForm<SignUpFormData>();
   const password = useWatch({
     control,

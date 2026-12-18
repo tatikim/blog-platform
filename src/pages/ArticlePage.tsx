@@ -114,7 +114,6 @@ function ArticlePage() {
   return (
     <div className="article-page">
       <h1>{article.title}</h1>
-
       <p>{article.description}</p>
 
       <div className="article-body">
@@ -142,32 +141,12 @@ function ArticlePage() {
       {error && <p>{error}</p>}
 
       {showModal && (
-        <div
-          style={{
-            position: "fixed",
-            inset: 0,
-            backgroundColor: "rgba(0, 0, 0, 0.5)",
-            display: "flex",
-            justifyContent: "center",
-            alignItems: "center",
-            zIndex: 1000,
-          }}
-        >
-          <div
-            style={{
-              backgroundColor: "white",
-              padding: "24px",
-              borderRadius: "8px",
-              width: "300px",
-              color: "black",
-            }}
-          >
+        <div className="modal-overlay">
+          <div className="modal-content">
             <h2>Delete Article</h2>
-
             <p>
               Are you sure you want to delete this article?
             </p>
-
             <button
               className="btn btn-secondary"
               onClick={() => setShowModal(false)}

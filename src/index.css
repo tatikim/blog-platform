@@ -20,8 +20,9 @@
 
   --shadow: 0 8px 30px rgba(0, 0, 0, 0.2);
 
-  --sans: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
-    sans-serif;
+  --sans:
+    Inter, system-ui, -apple-system, BlinkMacSystemFont,
+    "Segoe UI", sans-serif;
 
   font-family: var(--sans);
   font-size: 16px;
@@ -41,10 +42,12 @@
 }
 
 body {
-  margin: 0;
+  margin: 15px;
+  padding: 10px;
   min-width: 320px;
   min-height: 100vh;
   background: var(--bg);
+  gap: 15px;
 }
 
 #root {
@@ -81,7 +84,7 @@ h3 {
 }
 
 p {
-  margin: 0;
+  margin: 10px 0;
 }
 
 a {
@@ -94,8 +97,6 @@ input,
 textarea {
   font: inherit;
 }
-
-
 
 input,
 textarea {
@@ -122,10 +123,18 @@ textarea:focus {
   box-shadow: 0 0 0 3px var(--accent-bg);
 }
 
-
-
 img {
   max-width: 100%;
+}
+
+form input,
+form textarea {
+  margin-bottom: 15px;
+}
+
+form label {
+  display: block;
+  margin-bottom: 6px;
 }
 
 @media (max-width: 768px) {
